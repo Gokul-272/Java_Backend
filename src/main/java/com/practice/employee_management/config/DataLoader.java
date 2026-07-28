@@ -2,6 +2,7 @@ package com.practice.employee_management.config;
 
 import com.practice.employee_management.dto.EmployeeRequest;
 import com.practice.employee_management.service.EmployeeService;
+import com.practice.employee_management.service.UserAccountService;
 import org.springframework.boot.CommandLineRunner;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
@@ -10,7 +11,7 @@ import org.springframework.context.annotation.Configuration;
 public class DataLoader {
 
     @Bean
-    CommandLineRunner loadData(EmployeeService service) {
+    CommandLineRunner loadData(EmployeeService service, UserAccountService userAccountService) {
 
         return args -> {
 
@@ -36,6 +37,11 @@ public class DataLoader {
                         "Finance",
                         60000.0
                 ));
+            }
+
+            if (userAccountService.countUsers() == 0) {
+                userAccountService.createUser("admin", "admin123", "ADMIN");
+                userAccountService.createUser("employee", "employee123", "USER");
             }
         };
     }

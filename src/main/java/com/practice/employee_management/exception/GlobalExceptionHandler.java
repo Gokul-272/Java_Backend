@@ -33,6 +33,14 @@ public class GlobalExceptionHandler {
         return new ResponseEntity<>(response, HttpStatus.CONFLICT);
     }
 
+    @ExceptionHandler(DuplicateUserException.class)
+    public ResponseEntity<ApiResponse<Object>> handleDuplicateUser(DuplicateUserException ex) {
+
+        ApiResponse<Object> response = new ApiResponse<>(false, ex.getMessage(), null);
+
+        return new ResponseEntity<>(response, HttpStatus.CONFLICT);
+    }
+
     // Validation errors
     @ExceptionHandler(MethodArgumentNotValidException.class)
     public ResponseEntity<com.practice.employee_management.dto.ErrorResponse> handleValidationErrors(
