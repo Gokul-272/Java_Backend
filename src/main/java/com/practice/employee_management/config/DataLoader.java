@@ -1,7 +1,7 @@
 package com.practice.employee_management.config;
 
-import com.practice.employee_management.model.Employee;
-import com.practice.employee_management.repository.EmployeeRepository;
+import com.practice.employee_management.dto.EmployeeRequest;
+import com.practice.employee_management.service.EmployeeService;
 import org.springframework.boot.CommandLineRunner;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
@@ -10,34 +10,33 @@ import org.springframework.context.annotation.Configuration;
 public class DataLoader {
 
     @Bean
-    CommandLineRunner loadData(EmployeeRepository repository) {
+    CommandLineRunner loadData(EmployeeService service) {
 
         return args -> {
 
-            repository.save(new Employee(
-                    null,
-                    "Gokul",
-                    "gokul@gmail.com",
-                    "IT",
-                    50000
-            ));
+            // Only load seed data if database is currently empty
+            if (service.getAllEmployees().isEmpty()) {
+                service.createEmployee(new EmployeeRequest(
+                        "Gokul",
+                        "gokul@gmail.com",
+                        "IT",
+                        50000.0
+                ));
 
-            repository.save(new Employee(
-                    null,
-                    "magesh",
-                    "magesh@gmail.com",
-                    "HR",
-                    45000
-            ));
+                service.createEmployee(new EmployeeRequest(
+                        "magesh",
+                        "magesh@gmail.com",
+                        "HR",
+                        45000.0
+                ));
 
-            repository.save(new Employee(
-                    null,
-                    "monish",
-                    "monish@gmail.com",
-                    "Finance",
-                    60000
-            ));
-
+                service.createEmployee(new EmployeeRequest(
+                        "monish",
+                        "monish@gmail.com",
+                        "Finance",
+                        60000.0
+                ));
+            }
         };
     }
 }

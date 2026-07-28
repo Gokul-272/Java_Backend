@@ -35,7 +35,7 @@ public class GlobalExceptionHandler {
 
     // Validation errors
     @ExceptionHandler(MethodArgumentNotValidException.class)
-    public ResponseEntity<Map<String, String>> handleValidationErrors(
+    public ResponseEntity<com.practice.employee_management.dto.ErrorResponse> handleValidationErrors(
             MethodArgumentNotValidException ex) {
 
         Map<String, String> errors = new HashMap<>();
@@ -48,7 +48,10 @@ public class GlobalExceptionHandler {
             errors.put(field, message);
         });
 
-        return new ResponseEntity<>(errors, HttpStatus.BAD_REQUEST);
+        com.practice.employee_management.dto.ErrorResponse response =
+                new com.practice.employee_management.dto.ErrorResponse(false, errors);
+
+        return new ResponseEntity<>(response, HttpStatus.BAD_REQUEST);
     }
 
     // Any unexpected exception

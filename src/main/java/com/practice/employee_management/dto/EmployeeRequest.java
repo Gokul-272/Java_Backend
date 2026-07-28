@@ -1,28 +1,30 @@
 package com.practice.employee_management.dto;
 
 import jakarta.validation.constraints.Email;
+import jakarta.validation.constraints.Min;
 import jakarta.validation.constraints.NotBlank;
-import jakarta.validation.constraints.Positive;
+import jakarta.validation.constraints.NotNull;
 
 public class EmployeeRequest {
 
     @NotBlank(message = "Name is required")
     private String name;
 
-    @Email(message = "Invalid email")
     @NotBlank(message = "Email is required")
+    @Email(message = "Invalid email")
     private String email;
 
     @NotBlank(message = "Department is required")
     private String department;
 
-    @Positive(message = "Salary must be greater than zero")
-    private double salary;
+    @NotNull(message = "Salary is required")
+    @Min(value = 10000, message = "Salary must be at least 10000")
+    private Double salary;
 
     public EmployeeRequest() {
     }
 
-    public EmployeeRequest(String name, String email, String department, double salary) {
+    public EmployeeRequest(String name, String email, String department, Double salary) {
         this.name = name;
         this.email = email;
         this.department = department;
@@ -53,11 +55,11 @@ public class EmployeeRequest {
         this.department = department;
     }
 
-    public double getSalary() {
+    public Double getSalary() {
         return salary;
     }
 
-    public void setSalary(double salary) {
+    public void setSalary(Double salary) {
         this.salary = salary;
     }
 }
