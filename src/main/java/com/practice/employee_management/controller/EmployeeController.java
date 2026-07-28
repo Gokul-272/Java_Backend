@@ -1,8 +1,5 @@
 package com.practice.employee_management.controller;
-
-import com.practice.employee_management.dto.ApiResponse;
-import com.practice.employee_management.dto.EmployeeRequest;
-import com.practice.employee_management.dto.EmployeeResponse;
+import com.practice.employee_management.dto.*;
 import com.practice.employee_management.service.EmployeeService;
 import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;
