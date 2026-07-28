@@ -19,19 +19,16 @@ public class GlobalExceptionHandler {
     public ResponseEntity<ApiResponse<Object>> handleEmployeeNotFound(
             EmployeeNotFoundException ex) {
 
-        ApiResponse<Object> response =
-                new ApiResponse<>(false, ex.getMessage(), null);
+        ApiResponse<Object> response = new ApiResponse<>(false, ex.getMessage(), null);
 
         return new ResponseEntity<>(response, HttpStatus.NOT_FOUND);
     }
 
     // Duplicate email
     @ExceptionHandler(DuplicateEmployeeException.class)
-    public ResponseEntity<ApiResponse<Object>> handleDuplicateEmployee(
-            DuplicateEmployeeException ex) {
+    public ResponseEntity<ApiResponse<Object>> handleDuplicateEmployee(DuplicateEmployeeException ex) {
 
-        ApiResponse<Object> response =
-                new ApiResponse<>(false, ex.getMessage(), null);
+        ApiResponse<Object> response =new ApiResponse<>(false, ex.getMessage(), null);
 
         return new ResponseEntity<>(response, HttpStatus.CONFLICT);
     }
